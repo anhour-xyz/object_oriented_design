@@ -10,6 +10,6 @@
 6. The system should handle multiple entry and exit points and support concurrent access.
 
 
-![Diagram](image.png)
+![Diagram](./parking_lots/image.png)
 
 
