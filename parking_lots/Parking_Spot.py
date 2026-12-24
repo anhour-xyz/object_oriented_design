@@ -10,13 +10,11 @@ class ParkingSpot:
 
     def can_fit_vehicle(self, vehicle: Vehicle):
         if self.is_occupied: return False
-
         size_rank = {
             Vehicle_Size.SMALL: 1,
             Vehicle_Size.MEDIUM: 2,
             Vehicle_Size.LARGE: 3,
         }
-
         vehicle_rank = size_rank[vehicle.get_size()]
         spot_rank = size_rank[self.spot_size]
         return vehicle_rank <= spot_rank

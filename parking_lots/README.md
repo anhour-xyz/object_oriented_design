@@ -9,7 +9,8 @@
 5. The system should track the availability of parking spots and provide real-time information to customers.
 6. The system should handle multiple entry and exit points and support concurrent access.
 
+<br>
 
-![Diagram](./parking_lots/image.png)
+## UML class diagram
 
-
+![Parking lot UML class diagram](classes.svg)

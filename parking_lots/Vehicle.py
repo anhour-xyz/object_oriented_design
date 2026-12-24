@@ -8,9 +8,6 @@ class Vehicle:
     def get_license_plate(self):
         return self.license_plate
 
-    def get_vehicle_type(self):
-        return self.vehicle_type
-
     def get_size(self):
         return self.size
 

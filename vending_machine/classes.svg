@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="730" viewBox="0 0 960 730" role="img">
+<title>Vending machine UML class diagram</title>
+<defs>
+<marker id="arrow" orient="auto" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="14" refX="11" refY="7"><path d="M1 1L11 7L1 13" fill="none" stroke="#486176" stroke-width="2"/></marker>
+<marker id="extends" orient="auto" markerUnits="userSpaceOnUse" markerWidth="19" markerHeight="20" refX="18" refY="10"><path d="M1 1L18 10L1 19Z" fill="white" stroke="#486176" stroke-width="1.6"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#f7fafc"/>
+<g font-family="Arial, sans-serif" fill="#18344e" font-size="16">
+<g transform="translate(250 24)">
+<rect width="290" height="244" fill="white" stroke="#164566" stroke-width="2"/>
+<rect width="290" height="40" fill="#164566"/>
+<text x="145" y="26" text-anchor="middle" font-weight="bold" font-size="18" fill="white">machine</text>
+<text x="12" y="64">+ machine_id: str</text>
+<text x="12" y="86">+ balance: int</text>
+<path d="M0 98h290" stroke="#93adbd"/>
+<text x="12" y="122">+ select_item(item_id)</text>
+<text x="12" y="144">+ insert_coins(coin)</text>
+<text x="12" y="166">+ dispense_item()</text>
+<text x="12" y="188">+ cancel()</text>
+<text x="12" y="210">+ set_state(state)</text>
+<text x="12" y="232">+ reset()</text>
+</g>
+<g transform="translate(655 24)">
+<rect width="285" height="178" fill="white" stroke="#164566" stroke-width="2"/>
+<rect width="285" height="40" fill="#164566"/>
+<text x="142.5" y="26" text-anchor="middle" font-weight="bold" font-size="18" fill="white">Inventory</text>
+<text x="12" y="64">+ item_map: dict</text>
+<text x="12" y="86">+ stock_map: dict</text>
+<path d="M0 98h285" stroke="#93adbd"/>
+<text x="12" y="122">+ add_item(item_id, item, quantity)</text>
+<text x="12" y="144">+ get_item(item_id)</text>
+<text x="12" y="166">+ reduce_item(item_id, quantity)</text>
+</g>
+<g transform="translate(655 333)">
+<rect width="285" height="178" fill="white" stroke="#164566" stroke-width="2"/>
+<rect width="285" height="40" fill="#164566"/>
+<text x="142.5" y="26" text-anchor="middle" font-weight="bold" font-size="18" fill="white">Item</text>
+<text x="12" y="64">+ item_id: str</text>
+<text x="12" y="86">+ name: str</text>
+<text x="12" y="108">+ price: int</text>
+<path d="M0 120h285" stroke="#93adbd"/>
+<text x="12" y="144">+ get_name()</text>
+<text x="12" y="166">+ get_price()</text>
+</g>
+<g transform="translate(20 24)">
+<rect width="145" height="142" fill="white" stroke="#086961" stroke-width="2"/>
+<rect width="145" height="40" fill="#086961"/>
+<text x="72.5" y="26" text-anchor="middle" font-weight="bold" font-size="18" fill="white">«enum» Coins</text>
+<text x="12" y="64">PENNY = 1</text>
+<text x="12" y="86">NICKEL = 5</text>
+<text x="12" y="108">DIME = 10</text>
+<text x="12" y="130">QUARTER = 25</text>
+</g>
+<g transform="translate(230 383)">
+<rect width="330" height="142" fill="white" stroke="#086961" stroke-width="2"/>
+<rect width="330" height="40" fill="#086961"/>
+<text x="165" y="26" text-anchor="middle" font-weight="bold" font-size="18" fill="white">«abstract» VendingMachineState</text>
+<text x="12" y="64">+ select_item(item_id)</text>
+<text x="12" y="86">+ insert_coins(coin)</text>
+<text x="12" y="108">+ dispense_item()</text>
+<text x="12" y="130">+ cancel()</text>
+</g>
+<path d="M250 110H165" fill="none" stroke="#486176" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="207" y="100" text-anchor="middle" fill="#37556b" font-size="15">accepts</text>
+<path d="M540 110H655" fill="none" stroke="#486176" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="597" y="100" text-anchor="middle" fill="#37556b" font-size="15">inventory  1</text>
+<path d="M798 202V333" fill="none" stroke="#486176" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="855" y="276" text-anchor="middle" fill="#37556b" font-size="15">catalog  0..*</text>
+<path d="M510 268V305H608V416H655" fill="none" stroke="#486176" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="535" y="328" text-anchor="middle" fill="#37556b" font-size="15">selected item  0..1</text>
+<path d="M395 268V383" fill="none" stroke="#486176" stroke-width="2" />
+<text x="334" y="351" text-anchor="middle" fill="#37556b" font-size="15">current state  1</text>
+<g transform="translate(30 650)">
+<rect width="240" height="40" fill="white" stroke="#086961" stroke-width="2"/>
+<rect width="240" height="40" fill="#086961"/>
+<text x="120" y="26" text-anchor="middle" font-weight="bold" font-size="18" fill="white">IdleState</text>
+</g>
+<g transform="translate(275 650)">
+<rect width="240" height="40" fill="white" stroke="#086961" stroke-width="2"/>
+<rect width="240" height="40" fill="#086961"/>
+<text x="120" y="26" text-anchor="middle" font-weight="bold" font-size="18" fill="white">ItemSelectedState</text>
+</g>
+<g transform="translate(520 650)">
+<rect width="240" height="40" fill="white" stroke="#086961" stroke-width="2"/>
+<rect width="240" height="40" fill="#086961"/>
+<text x="120" y="26" text-anchor="middle" font-weight="bold" font-size="18" fill="white">HasMoneyState</text>
+</g>
+<path d="M150 650V594H640V650" fill="none" stroke="#486176" stroke-width="2" />
+<path d="M395 650V525" fill="none" stroke="#486176" stroke-width="2" marker-end="url(#extends)"/>
+</g>
+</svg>

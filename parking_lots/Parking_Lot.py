@@ -5,14 +5,14 @@ from parking_lots.Parking_Ticket import Ticket
 class ParkingLot:
     def __init__(self, floors: list[ParkingFloor]):
         self.floors = floors
-        self.active_tickets: dict[str, Ticket] = {}
+        self.active_tickets: dict[str:Ticket] = {}
 
     def park_vehicle(self,vehicle: Vehicle):
         for floor in self.floors:
             spot = floor.find_available_spot(vehicle)
-            if spot is not None:
-                ticket = Ticket(vehicle,spot)
+            if spot:
                 spot.park_vehicle(vehicle)
+                ticket = Ticket(vehicle,spot)
                 self.active_tickets[ticket.get_ticket_id()] = ticket
                 return ticket
         return None

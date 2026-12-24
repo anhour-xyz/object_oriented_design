@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="660" viewBox="0 0 960 660" role="img">
+<title>Parking lot UML class diagram</title>
+<defs>
+<marker id="arrow" orient="auto" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="14" refX="11" refY="7"><path d="M1 1L11 7L1 13" fill="none" stroke="#486176" stroke-width="2"/></marker>
+<marker id="extends" orient="auto" markerUnits="userSpaceOnUse" markerWidth="19" markerHeight="20" refX="18" refY="10"><path d="M1 1L18 10L1 19Z" fill="white" stroke="#486176" stroke-width="1.6"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#f7fafc"/>
+<g font-family="Arial, sans-serif" fill="#18344e" font-size="16">
+<g transform="translate(20 30)">
+<rect width="250" height="134" fill="white" stroke="#164566" stroke-width="2"/>
+<rect width="250" height="40" fill="#164566"/>
+<text x="125" y="26" text-anchor="middle" font-weight="bold" font-size="18" fill="white">ParkingLot</text>
+<text x="12" y="64">+ active_tickets: dict</text>
+<path d="M0 76h250" stroke="#93adbd"/>
+<text x="12" y="100">+ park_vehicle(vehicle)</text>
+<text x="12" y="122">+ unpark_vehicle(ticket_id)</text>
+</g>
+<g transform="translate(355 30)">
+<rect width="250" height="112" fill="white" stroke="#164566" stroke-width="2"/>
+<rect width="250" height="40" fill="#164566"/>
+<text x="125" y="26" text-anchor="middle" font-weight="bold" font-size="18" fill="white">ParkingFloor</text>
+<text x="12" y="64">+ floor_number: int</text>
+<path d="M0 76h250" stroke="#93adbd"/>
+<text x="12" y="100">+ find_available_spot(vehicle)</text>
+</g>
+<g transform="translate(690 30)">
+<rect width="250" height="222" fill="white" stroke="#164566" stroke-width="2"/>
+<rect width="250" height="40" fill="#164566"/>
+<text x="125" y="26" text-anchor="middle" font-weight="bold" font-size="18" fill="white">ParkingSpot</text>
+<text x="12" y="64">+ spot_id: str</text>
+<text x="12" y="86">+ spot_size: Vehicle_Size</text>
+<text x="12" y="108">+ is_occupied: bool</text>
+<path d="M0 120h250" stroke="#93adbd"/>
+<text x="12" y="144">+ can_fit_vehicle(vehicle)</text>
+<text x="12" y="166">+ park_vehicle(vehicle)</text>
+<text x="12" y="188">+ unpark_vehicle()</text>
+<text x="12" y="210">+ is_occupied_status()</text>
+</g>
+<g transform="translate(20 330)">
+<rect width="250" height="178" fill="white" stroke="#164566" stroke-width="2"/>
+<rect width="250" height="40" fill="#164566"/>
+<text x="125" y="26" text-anchor="middle" font-weight="bold" font-size="18" fill="white">Ticket</text>
+<text x="12" y="64">+ ticket_id: str</text>
+<text x="12" y="86">+ entry_timestamp: datetime</text>
+<text x="12" y="108">+ exit_timestamp: datetime</text>
+<path d="M0 120h250" stroke="#93adbd"/>
+<text x="12" y="144">+ get_ticket_id()</text>
+<text x="12" y="166">+ mark_exit()</text>
+</g>
+<g transform="translate(355 330)">
+<rect width="250" height="156" fill="white" stroke="#086961" stroke-width="2"/>
+<rect width="250" height="40" fill="#086961"/>
+<text x="125" y="26" text-anchor="middle" font-weight="bold" font-size="18" fill="white">Vehicle</text>
+<text x="12" y="64">+ license_plate: str</text>
+<text x="12" y="86">+ size: Vehicle_Size</text>
+<path d="M0 98h250" stroke="#93adbd"/>
+<text x="12" y="122">+ get_license_plate()</text>
+<text x="12" y="144">+ get_size()</text>
+</g>
+<g transform="translate(690 330)">
+<rect width="250" height="120" fill="white" stroke="#086961" stroke-width="2"/>
+<rect width="250" height="40" fill="#086961"/>
+<text x="125" y="26" text-anchor="middle" font-weight="bold" font-size="18" fill="white">«enum» Vehicle_Size</text>
+<text x="12" y="64">SMALL</text>
+<text x="12" y="86">MEDIUM</text>
+<text x="12" y="108">LARGE</text>
+</g>
+<path d="M270 100H355" fill="none" stroke="#486176" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="312" y="90" text-anchor="middle" fill="#37556b" font-size="15">0..*</text>
+<path d="M605 100H690" fill="none" stroke="#486176" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="648" y="90" text-anchor="middle" fill="#37556b" font-size="15">0..*</text>
+<path d="M145 164V330" fill="none" stroke="#486176" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="145" y="246" text-anchor="middle" fill="#37556b" font-size="15">active tickets  0..*</text>
+<path d="M225 330V212H690" fill="none" stroke="#486176" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="431" y="202" text-anchor="middle" fill="#37556b" font-size="15">assigned spot  1</text>
+<path d="M690 237H480V330" fill="none" stroke="#486176" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="583" y="259" text-anchor="middle" fill="#37556b" font-size="15">parked vehicle  0..1</text>
+<path d="M815 252V330" fill="none" stroke="#486176" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="858" y="296" text-anchor="middle" fill="#37556b" font-size="15">capacity</text>
+<path d="M270 408H355" fill="none" stroke="#486176" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="313" y="397" text-anchor="middle" fill="#37556b" font-size="15">1</text>
+<path d="M605 408H690" fill="none" stroke="#486176" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="647" y="397" text-anchor="middle" fill="#37556b" font-size="15">size</text>
+<g transform="translate(210 590)">
+<rect width="160" height="40" fill="white" stroke="#086961" stroke-width="2"/>
+<rect width="160" height="40" fill="#086961"/>
+<text x="80" y="26" text-anchor="middle" font-weight="bold" font-size="18" fill="white">Car</text>
+</g>
+<g transform="translate(400 590)">
+<rect width="160" height="40" fill="white" stroke="#086961" stroke-width="2"/>
+<rect width="160" height="40" fill="#086961"/>
+<text x="80" y="26" text-anchor="middle" font-weight="bold" font-size="18" fill="white">Bike</text>
+</g>
+<g transform="translate(590 590)">
+<rect width="160" height="40" fill="white" stroke="#086961" stroke-width="2"/>
+<rect width="160" height="40" fill="#086961"/>
+<text x="80" y="26" text-anchor="middle" font-weight="bold" font-size="18" fill="white">Truck</text>
+</g>
+<path d="M290 590V551H670V590" fill="none" stroke="#486176" stroke-width="2" />
+<path d="M480 590V486" fill="none" stroke="#486176" stroke-width="2" marker-end="url(#extends)"/>
+</g>
+</svg>
