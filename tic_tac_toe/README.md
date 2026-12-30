@@ -13,3 +13,5 @@
 <br>
 
 ## UML class diagram
+
+![diagram](image.png)
